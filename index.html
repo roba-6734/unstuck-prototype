@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121215" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Unstuck: an AI study companion that helps students start big assignments. HCI course prototype with scripted AI.">
+  <title>Unstuck</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <header class="topbar" id="topbar"></header>
+    <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="sheet-root"></div>
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+  <div id="live" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p style="padding:16px">This prototype needs JavaScript.</p></noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/today.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/stuck.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/deadlines.js"></script>
+  <script src="js/welcome.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/quickadd.js"></script>
+  <script src="js/testmode.js"></script>
+  <script>
+    U.boot();
+  </script>
+</body>
+</html>

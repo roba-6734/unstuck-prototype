@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direction A: Calm list</title>
+<meta name="description" content="Unstuck redesign direction A: a light, native-feeling grouped list with one green accent.">
+<style>
+/* Direction A — "Calm list"
+   Light warm grey ground, one white grouped list (the only box), hairline rows.
+   One accent: deep green for "accepted" and the main button. Amber only where the AI is unsure.
+   Type: Atkinson Hyperlegible Next for everything. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url(../fonts/atkinson-next.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ground: #f3f2ee;
+  --surface: #ffffff;
+  --ink: #1e1d1a;
+  --muted: #64625b;
+  --line: rgba(30, 29, 26, .10);
+  --green: #1b7550;
+  --green-soft: #e3f1ea;
+  --amber-ink: #8a5300;
+  --amber-soft: #fcefd6;
+  --amber: #e3a23b;
+  --r: 18px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 16px/1.45 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  min-height: 100dvh; display: flex; flex-direction: column;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 10px; }
+.icon { width: 22px; height: 22px; flex: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 0; height: 52px; }
+.back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 10px 0 4px; color: var(--green); font-weight: 600; }
+.more { width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink); border-radius: 50%; }
+
+.head { padding: 10px 20px 0; }
+.course { color: var(--muted); font-size: 15px; }
+h1 { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; margin-top: 4px; }
+.ai { display: flex; gap: 8px; align-items: baseline; margin-top: 10px; color: var(--muted); font-size: 15px; }
+.ai b { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink); border: 1.5px solid currentColor; border-radius: 6px; padding: 0 5px; line-height: 18px; position: relative; top: -1px; }
+
+.fit { padding: 24px 20px 20px; }
+.fit p { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fit strong { font-size: 20px; font-weight: 700; }
+.fit span { color: var(--muted); font-size: 15px; }
+.track { height: 6px; border-radius: 3px; background: rgba(30,29,26,.09); margin-top: 10px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 76.5%; background: var(--green); border-radius: 3px; }
+
+.list { list-style: none; padding: 0; margin: 0 16px; background: var(--surface); border-radius: var(--r); }
+.list li { display: flex; align-items: center; gap: 4px; padding: 0 16px 0 6px; min-height: 74px; position: relative; }
+.list li + li::before { content: ""; position: absolute; top: 0; left: 56px; right: 0; height: 1px; background: var(--line); }
+.tick { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border-radius: 50%; }
+.tick span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(30,29,26,.32); display: grid; place-items: center; }
+.tick.on span { background: var(--green); border-color: var(--green); color: #fff; }
+.tick.ask span { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-ink); font-weight: 700; font-size: 15px; }
+.tick .icon { width: 16px; height: 16px; }
+.body { flex: 1; min-width: 0; padding: 12px 0; text-align: left; }
+.title { font-size: 16.5px; line-height: 1.3; }
+.meta { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+.meta .here { color: var(--green); font-weight: 700; }
+.meta.ask { color: var(--amber-ink); font-weight: 600; }
+li.done .title { color: var(--muted); }
+
+.foot { margin-top: auto; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); }
+.primary { width: 100%; height: 54px; border-radius: 16px; background: var(--green); color: #fff; font-weight: 700; font-size: 17px; }
+.primary:focus-visible { outline-color: var(--ink); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <button class="back" aria-label="Back to Today"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Today</button>
+    <button class="more" aria-label="More: make new steps, why these steps, report a problem"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+  </header>
+
+  <main>
+    <div class="head">
+      <p class="course">Biology · due Thu 4 Dec · 25% of grade</p>
+      <h1>Lab report</h1>
+      <p class="ai"><b>AI</b><span>split this into 6 steps. Tap a step to change it.</span></p>
+    </div>
+
+    <div class="fit" aria-label="8 hours 25 minutes of work. 11 hours free before Thursday 4 December.">
+      <p><strong>8 h 25 min</strong><span>of work · 11 h free before Thu</span></p>
+      <div class="track" aria-hidden="true"><i></i></div>
+    </div>
+
+    <ol class="list" aria-label="Steps">
+      <li class="done">
+        <button class="tick on" aria-label="Step 1 accepted. Undo"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <button class="body"><p class="title">Open the brief and highlight the 3 must‑dos</p><p class="meta">10 min · <span class="here">Start here</span></p></button>
+      </li>
+      <li>
+        <button class="tick" aria-label="Accept step 2"><span></span></button>
+        <button class="body"><p class="title">Collect your data and make the graphs</p><p class="meta">1 h</p></button>
+      </li>
+      <li>
+        <button class="tick" aria-label="Accept step 3"><span></span></button>
+        <button class="body"><p class="title">Outline the sections</p><p class="meta">30 min</p></button>
+      </li>
+      <li>
+        <button class="tick" aria-label="Accept step 4"><span></span></button>
+        <button class="body"><p class="title">Write the methods and results</p><p class="meta">2 h</p></button>
+      </li>
+      <li>
+        <button class="tick ask" aria-label="Step 5: the AI is unsure about 4 hours. Answer"><span>?</span></button>
+        <button class="body"><p class="title">Write the discussion</p><p class="meta ask">4 h? The AI isn't sure. Is this right?</p></button>
+      </li>
+      <li>
+        <button class="tick" aria-label="Accept step 6"><span></span></button>
+        <button class="body"><p class="title">Add references and proofread</p><p class="meta">45 min</p></button>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="foot">
+    <button class="primary">Accept the other 5 steps</button>
+  </footer>
+</body>
+</html>

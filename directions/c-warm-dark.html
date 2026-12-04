@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direction C: Warm dark</title>
+<meta name="description" content="Unstuck redesign direction C: warm graphite and cream, with colour used only where the AI needs an answer.">
+<style>
+/* Direction C — "Warm dark"
+   Graphite and cream: dark like v3, but no navy, no glass, no glow, no gradient.
+   Almost no colour: the only colour on the screen is amber, where the AI needs your answer.
+   Free time shown as 11 one-hour blocks. Type: Schibsted Grotesk. */
+@font-face { font-family: "Schibsted Grotesk"; src: url(../fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  --ground: #161513;
+  --ink: #f1ece3;
+  --muted: #a7a196;
+  --line: rgba(241, 236, 227, .11);
+  --cell: rgba(241, 236, 227, .14);
+  --amber: #f0ad4a;
+  --amber-soft: rgba(240, 173, 74, .14);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--ground); color: var(--ink);
+  font: 400 16px/1.45 "Schibsted Grotesk", system-ui, sans-serif;
+  min-height: 100dvh; display: flex; flex-direction: column;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 10px; }
+.icon { width: 22px; height: 22px; flex: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 0; height: 52px; }
+.back { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 10px 0 4px; font-weight: 500; }
+.more { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+
+.head { padding: 6px 20px 0; }
+.course { color: var(--muted); font-size: 15px; }
+h1 { font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin-top: 4px; }
+.ai { display: flex; gap: 8px; align-items: baseline; margin-top: 10px; color: var(--muted); font-size: 15px; }
+.ai b { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ink); border: 1.5px solid rgba(241,236,227,.5); border-radius: 6px; padding: 0 5px; line-height: 18px; position: relative; top: -1px; }
+
+.hours { padding: 20px 20px 6px; }
+.hours p { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.hours strong { font-size: 34px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+.hours span { color: var(--muted); font-size: 15px; }
+.cells { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin-top: 14px; }
+.cells i { height: 12px; border-radius: 3px; background: var(--cell); overflow: hidden; }
+.cells i.full { background: var(--ink); }
+.cells i.part { background: linear-gradient(90deg, var(--ink) 0 42%, var(--cell) 42%); }
+.legend { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+.list { list-style: none; padding: 0; margin: 10px 20px 0; }
+.list li { display: flex; align-items: center; gap: 12px; min-height: 74px; border-top: 1px solid var(--line); }
+.n { width: 22px; flex: none; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; align-self: flex-start; padding-top: 15px; }
+.body { flex: 1; min-width: 0; text-align: left; padding: 13px 0; }
+.title { font-size: 16.5px; line-height: 1.3; font-weight: 500; }
+.meta { color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+.meta .here { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+li.ask .title { color: var(--amber); }
+li.ask .meta { color: var(--amber); }
+li.done .title { color: var(--muted); }
+.tick { width: 44px; height: 44px; display: grid; place-items: center; flex: none; margin-right: -6px; }
+.tick span { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(241,236,227,.45); display: grid; place-items: center; }
+.tick.on span { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.tick.ask span { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); font-weight: 700; }
+.tick .icon { width: 16px; height: 16px; }
+
+.foot { margin-top: auto; padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); }
+.primary { width: 100%; height: 54px; border-radius: 27px; background: var(--ink); color: var(--ground); font-weight: 600; font-size: 17px; }
+.primary:focus-visible { outline-color: var(--amber); }
+</style>
+</head>
+<body>
+  <header class="top">
+    <button class="back" aria-label="Back to Today"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Today</button>
+    <button class="more" aria-label="More: make new steps, why these steps, report a problem"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+  </header>
+
+  <main>
+    <div class="head">
+      <p class="course">Biology · due Thu 4 Dec · 25% of grade</p>
+      <h1>Lab report</h1>
+      <p class="ai"><b>AI</b><span>split this into 6 steps. Tap a step to change it.</span></p>
+    </div>
+
+    <div class="hours" aria-label="8 hours 25 minutes of work. 11 hours free before Thursday 4 December.">
+      <p><strong>8 h 25 min</strong><span>of work</span></p>
+      <div class="cells" aria-hidden="true"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="part"></i><i></i><i></i></div>
+      <p class="legend" aria-hidden="true"><span>Each block is 1 hour</span><span>11 h free before Thu</span></p>
+    </div>
+
+    <ol class="list" aria-label="Steps">
+      <li class="done">
+        <span class="n" aria-hidden="true">1</span>
+        <button class="body"><p class="title">Open the brief and highlight the 3 must‑dos</p><p class="meta">10 min · <span class="here">Start here</span></p></button>
+        <button class="tick on" aria-label="Step 1 accepted. Undo"><span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">2</span>
+        <button class="body"><p class="title">Collect your data and make the graphs</p><p class="meta">1 h</p></button>
+        <button class="tick" aria-label="Accept step 2"><span></span></button>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">3</span>
+        <button class="body"><p class="title">Outline the sections</p><p class="meta">30 min</p></button>
+        <button class="tick" aria-label="Accept step 3"><span></span></button>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">4</span>
+        <button class="body"><p class="title">Write the methods and results</p><p class="meta">2 h</p></button>
+        <button class="tick" aria-label="Accept step 4"><span></span></button>
+      </li>
+      <li class="ask">
+        <span class="n" aria-hidden="true">5</span>
+        <button class="body"><p class="title">Write the discussion</p><p class="meta">4 h? The AI isn't sure. Is this right?</p></button>
+        <button class="tick ask" aria-label="Step 5: the AI is unsure about 4 hours. Answer"><span>?</span></button>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true">6</span>
+        <button class="body"><p class="title">Add references and proofread</p><p class="meta">45 min</p></button>
+        <button class="tick" aria-label="Accept step 6"><span></span></button>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="foot">
+    <button class="primary">Accept the other 5 steps</button>
+  </footer>
+</body>
+</html>
